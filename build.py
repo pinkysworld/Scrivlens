@@ -3,11 +3,12 @@
 import pathlib
 ROOT = pathlib.Path(__file__).parent
 BASE = "https://minh.systems/Scrivlens/"
+# Erst verlinken, wenn die Produktseite öffentlich ist
 STORE = "https://apps.microsoft.com/detail/9MVDTXHP98R1"
 IMPRINT = "https://minh.systems/MinhNguyenStudios/impressum.html"
 MAIL = '<a href="mailto:mip@gmx.biz">mip@gmx.biz</a>'
 DATE = {"de": "15. Dezember 2026", "en": "15 December 2026"}
-CSS_VERSION = 2
+CSS_VERSION = 3
 
 TM = {"de": "Scrivlens ist ein unabhängiges Produkt und steht in keiner Verbindung zu Literature &amp; Latte Ltd. oder Ulysses GmbH. Scrivener ist eine Marke von Literature &amp; Latte Ltd.",
       "en": "Scrivlens is an independent product and is not affiliated with Literature &amp; Latte Ltd. or Ulysses GmbH. Scrivener is a trademark of Literature &amp; Latte Ltd."}
@@ -21,7 +22,7 @@ T = {
   index_desc="Scrivlens für Windows öffnet .scriv-Projekte und ZIP-Backups nur lesend: Binder, Texte, Synopsen, Notizen, Wortzahlen, Volltextsuche, Export nach DOCX, PDF, Markdown und HTML. Lokal, Einmalkauf.",
   h1="Scrivener-Projekte unter Windows lesen",
   lead="Scrivlens öffnet .scriv-Projekte und ZIP-Backups auf einem Windows-PC, auch wenn dort kein Scrivener installiert ist. Du kannst die Texte lesen, im ganzen Projekt suchen und das Manuskript als Word-, PDF-, Markdown- oder HTML-Datei speichern. Bearbeiten kannst du nichts, die Projektdateien bleiben unverändert.",
-  cta="Im Microsoft Store (demnächst)",
+  cta="Demnächst im Microsoft Store",
   meta="Für Windows 10 und 11. Kostenlos testen, danach Einmalkauf.",
   hero_alt="Scrivlens mit einem Beispielprojekt: links der Binder, in der Mitte der Text eines Kapitels, rechts Synopse, Metadaten und Wortzahl",
   hero_cap="Ein Beispielprojekt in Scrivlens. Links der Binder, in der Mitte der Text, rechts der Inspektor.",
@@ -86,7 +87,7 @@ T = {
   index_desc="Scrivlens for Windows opens .scriv projects and zipped backups read-only: binder, texts, synopses, notes, word counts, full-text search, export to DOCX, PDF, Markdown and HTML. Local, one-time purchase.",
   h1="Read Scrivener projects on Windows",
   lead="Scrivlens opens .scriv projects and zipped backups on a Windows PC, even if Scrivener isn’t installed there. You can read the texts, search the whole project and save the manuscript as a Word, PDF, Markdown or HTML file. You can’t edit anything, and the project files stay exactly as they are.",
-  cta="Microsoft Store (coming soon)",
+  cta="Coming soon to the Microsoft Store",
   meta="For Windows 10 and 11. Free to try, then a one-time purchase.",
   hero_alt="Scrivlens with a sample project: the binder on the left, a chapter’s text in the middle, synopsis, metadata and word count on the right",
   hero_cap="A sample project in Scrivlens. Binder on the left, text in the middle, inspector on the right.",
@@ -218,7 +219,7 @@ def index(lang):
 <section class="intro">
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
-<p class="cta"><a class="btn" href="{STORE}" data-store-id="9MVDTXHP98R1">{t['cta']}</a> <span>{t['meta']}</span></p>
+<p class="cta"><strong class="store-status">{t['cta']}</strong> <span>{t['meta']}</span></p>
 </section>
 <figure class="shot hero-shot"><picture><source srcset="{pre}img/{dark}" media="(prefers-color-scheme: dark)"><img src="{pre}img/{light}" width="1360" height="821" alt="{t['hero_alt']}"></picture>
 <figcaption>{t['hero_cap']}</figcaption></figure>
@@ -234,7 +235,7 @@ def index(lang):
 <section class="text-block" id="buy">
 <h2>{t['buy_h']}</h2>
 {"".join(f"<p>{p}</p>" for p in t['buy'])}
-<p><a class="btn" href="{STORE}" data-store-id="9MVDTXHP98R1">{t['cta']}</a></p>
+<p><strong class="store-status">{t['cta']}</strong></p>
 </section>
 <section class="text-block">
 <h2>{t['priv_h']}</h2>

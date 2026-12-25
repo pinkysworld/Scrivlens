@@ -133,3 +133,5 @@ footer p { margin-bottom: 0.6em; }
   .hero-shot { margin-bottom: 44px; }
   .doc td:first-child { white-space: normal; }
 }
+
+.store-status { color: var(--ink); font-weight: 600; font-size: 1rem; }
